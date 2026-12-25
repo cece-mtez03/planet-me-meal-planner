@@ -51,9 +51,9 @@ function ocrForm(v){
   ocrFrom||=now();ocrTo||=add(now(),27);
   const input=el("input",{type:"file",accept:"image/*,application/pdf",multiple:true,onchange:()=>{files=[...files,...input.files];render()}});
   const read=el("button",{className:"pri",disabled:ocrBusy||!files.length,textContent:ocrBusy?"Leyendo…":"Leer archivos",onclick:async()=>{
-    ocrBusy=true;ocrMsg="Preparando el lector…";render();
-    try{ocrText+=await extractText(files,m=>{ocrMsg=m;render()});files=[];ocrMsg="Revisa el texto y corrígelo antes de guardar."}
-    catch(e){ocrMsg="No se pudo leer. Comprueba la conexión o prueba con otra captura."}
+    const epoch=accountEpoch;ocrBusy=true;ocrMsg="Preparando el lector…";render();
+    try{const result=await extractText([...files],m=>{if(epoch===accountEpoch){ocrMsg=m;render()}});if(epoch!==accountEpoch)return;ocrText+=result;files=[];ocrMsg="Revisa el texto y corrígelo antes de guardar."}
+    catch(e){if(epoch!==accountEpoch)return;ocrMsg="No se pudo leer. Comprueba la conexión o prueba con otra captura."}
     ocrBusy=false;render()}});
   const area=el("textarea",{rows:9,value:ocrText,placeholder:"Lunes\nComida: pollo con arroz\nCena: tortilla y ensalada",oninput:()=>ocrText=area.value});
   const keep=el("button",{className:"pri",textContent:"Guardar menú",onclick:()=>{
