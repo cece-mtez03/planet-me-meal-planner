@@ -2,11 +2,9 @@
 
 Versión estática para GitHub Pages con inicio de sesión de Google, Firestore, sincronización entre dispositivos y modo local. No modifica la aplicación principal Planet Me ni su proyecto Firebase.
 
-## 1. Crear un proyecto aparte
+## 1. Proyecto Firebase
 
-En https://console.firebase.google.com/ crea un proyecto nuevo, por ejemplo Planet Me Meal Planner. No es necesario activar Google Analytics. En la configuración general del proyecto, registra una aplicación web (icono </>), y copia su objeto de configuración del SDK web.
-
-Abre firebase-config.js y rellena los valores con el objeto de tu nueva aplicación. No utilices claves de cuentas de servicio ni credenciales de administrador. Los valores del SDK web son configuración pública del cliente; la protección de datos depende de Authentication y las reglas de Firestore.
+El proyecto independiente `planetme-mealplanner` ya está conectado en firebase-config.js. No tienes que editar ese archivo. La configuración pública del SDK web no sustituye a las reglas de seguridad.
 
 ## 2. Activar Google
 
